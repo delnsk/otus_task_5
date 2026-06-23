@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "bybit-market": {
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f",
+        "docker-compose.yml",
+        "run",
+        "--rm",
+        "-T",
+        "bybit-mcp"
+      ],
+      "cwd": "${workspaceFolder}"
+    },
+    "bybit-market-local": {
+      "command": "python",
+      "args": ["-m", "bybit_mcp"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "BYBIT_CATEGORY": "spot"
+      }
+    }
+  }
+}

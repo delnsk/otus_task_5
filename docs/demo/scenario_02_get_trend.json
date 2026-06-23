@@ -1,0 +1,92 @@
+{
+  "status": "success",
+  "tool": "get_trend",
+  "symbol": "ETHUSDT",
+  "timestamp_utc": "2026-06-23T13:58:11Z",
+  "data": {
+    "trend": "Боковой",
+    "trend_en": "sideways",
+    "confidence": "high",
+    "pivots": {
+      "peaks": [
+        {
+          "price": 1759.92,
+          "timestamp_ms": 1782091500000
+        },
+        {
+          "price": 1779.91,
+          "timestamp_ms": 1782135300000
+        },
+        {
+          "price": 1747.99,
+          "timestamp_ms": 1782152100000
+        },
+        {
+          "price": 1739.88,
+          "timestamp_ms": 1782158400000
+        },
+        {
+          "price": 1730.33,
+          "timestamp_ms": 1782171300000
+        },
+        {
+          "price": 1736.34,
+          "timestamp_ms": 1782176400000
+        },
+        {
+          "price": 1734.93,
+          "timestamp_ms": 1782183300000
+        },
+        {
+          "price": 1663.74,
+          "timestamp_ms": 1782214200000
+        }
+      ],
+      "troughs": [
+        {
+          "price": 1704.07,
+          "timestamp_ms": 1782084900000
+        },
+        {
+          "price": 1726.59,
+          "timestamp_ms": 1782097200000
+        },
+        {
+          "price": 1731.28,
+          "timestamp_ms": 1782149700000
+        },
+        {
+          "price": 1728.84,
+          "timestamp_ms": 1782156300000
+        },
+        {
+          "price": 1716.8,
+          "timestamp_ms": 1782167700000
+        },
+        {
+          "price": 1719.5,
+          "timestamp_ms": 1782174300000
+        },
+        {
+          "price": 1721.09,
+          "timestamp_ms": 1782179400000
+        },
+        {
+          "price": 1634.48,
+          "timestamp_ms": 1782202800000
+        }
+      ]
+    },
+    "analysis": {
+      "higher_highs": false,
+      "higher_lows": false,
+      "lower_highs": true,
+      "lower_lows": false
+    },
+    "pivot_count": 16,
+    "min_pivots_required": 4,
+    "based_on_candles": 499,
+    "interval": "5",
+    "exclude_incomplete": true
+  }
+}

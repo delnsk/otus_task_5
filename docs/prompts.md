@@ -118,3 +118,57 @@
 ```
 Обновлён docs/plan.md (9 этапов 0–8): pip+pyproject.toml, spot-only, exclude_incomplete в v1, Docker+compose, SOLID-слои. Создан docs/architecture.md (слои, SOLID mapping, for_analysis, Docker, структура каталогов). Создано правило .cursor/rules/architecture.mdc (alwaysApply: true). Кэш отложен. Оценка 17–23 ч.
 ```
+
+---
+
+# Промпт 05
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc |
+| **Context** | docs/plan.md, docs/architecture.md |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+шаг за шагом выполни @docs/plan.md , если нужна ручная проверка или какие то дополнительные вопросы - сообщи
+```
+
+## Результат
+
+```
+Реализован MCP-сервер bybit_mcp с нуля (этапы 0–7): SOLID-слои, 5 tools, Bybit spot API, ZigZag/тренд/extremes/volume, Docker, 15 unit-тестов (pytest OK), README/.env.example/.cursor/mcp.json. Docker build OK, live API 500 свечей. Этап 8 (демо в Cursor) — ручная проверка: docs/demo/README.md.
+```
+
+---
+
+# Промпт 06
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc |
+| **Context** | docs/plan.md, docs/demo/ |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+1- одним коммитом
+2- выполни сценарии и запиши результаты
+3- docker
+```
+
+## Результат
+
+```
+Один git-коммит: полная реализация bybit_mcp. Демо 5 сценариев через Docker (scripts/run_demo_scenarios.py) — JSON в docs/demo/, manifest.json, README обновлён. Все status=success, category=spot.
+```

@@ -1,0 +1,51 @@
+{
+  "runtime": "docker",
+  "category": "spot",
+  "scenarios": [
+    {
+      "tool": "get_klines",
+      "description": "Свечи BTCUSDT spot за 5 минут",
+      "arguments": {
+        "symbol": "BTCUSDT"
+      },
+      "file": "scenario_01_get_klines.json",
+      "status": "success"
+    },
+    {
+      "tool": "get_trend",
+      "description": "Тренд ETHUSDT",
+      "arguments": {
+        "symbol": "ETHUSDT"
+      },
+      "file": "scenario_02_get_trend.json",
+      "status": "success"
+    },
+    {
+      "tool": "get_24h_extremes",
+      "description": "Хай/лой SOLUSDT за 24ч",
+      "arguments": {
+        "symbol": "SOLUSDT"
+      },
+      "file": "scenario_03_get_24h_extremes.json",
+      "status": "success"
+    },
+    {
+      "tool": "detect_volume_anomalies",
+      "description": "Аномалии объёма BTC",
+      "arguments": {
+        "symbol": "BTCUSDT"
+      },
+      "file": "scenario_04_detect_volume_anomalies.json",
+      "status": "success"
+    },
+    {
+      "tool": "get_market_overview",
+      "description": "Полный обзор BTCUSDT",
+      "arguments": {
+        "symbol": "BTCUSDT"
+      },
+      "file": "scenario_05_get_market_overview.json",
+      "status": "success"
+    }
+  ]
+}

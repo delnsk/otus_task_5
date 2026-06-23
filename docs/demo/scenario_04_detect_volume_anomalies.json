@@ -1,0 +1,260 @@
+{
+  "status": "success",
+  "tool": "detect_volume_anomalies",
+  "symbol": "BTCUSDT",
+  "timestamp_utc": "2026-06-23T13:58:12Z",
+  "data": {
+    "has_anomalies": true,
+    "anomaly_count": 34,
+    "period_hours": 24,
+    "parameters": {
+      "sma_period": 21,
+      "spike_threshold_ratio": 1.5
+    },
+    "anomalies": [
+      {
+        "timestamp_ms": 1782149400000,
+        "volume": 103.51798,
+        "volume_sma": 45.24894381,
+        "spike_ratio": 2.2877,
+        "close": 64457.7
+      },
+      {
+        "timestamp_ms": 1782155700000,
+        "volume": 51.320002,
+        "volume_sma": 33.09596281,
+        "spike_ratio": 1.5506,
+        "close": 64413.5
+      },
+      {
+        "timestamp_ms": 1782156300000,
+        "volume": 63.389056,
+        "volume_sma": 34.10980724,
+        "spike_ratio": 1.8584,
+        "close": 64349.0
+      },
+      {
+        "timestamp_ms": 1782158400000,
+        "volume": 58.587595,
+        "volume_sma": 38.8023431,
+        "spike_ratio": 1.5099,
+        "close": 64633.1
+      },
+      {
+        "timestamp_ms": 1782160800000,
+        "volume": 68.991653,
+        "volume_sma": 37.59589595,
+        "spike_ratio": 1.8351,
+        "close": 64483.4
+      },
+      {
+        "timestamp_ms": 1782167100000,
+        "volume": 121.938369,
+        "volume_sma": 25.75603571,
+        "spike_ratio": 4.7344,
+        "close": 64030.0
+      },
+      {
+        "timestamp_ms": 1782167400000,
+        "volume": 61.796186,
+        "volume_sma": 27.31282871,
+        "spike_ratio": 2.2625,
+        "close": 64132.8
+      },
+      {
+        "timestamp_ms": 1782167700000,
+        "volume": 78.46324,
+        "volume_sma": 30.16291524,
+        "spike_ratio": 2.6013,
+        "close": 63901.4
+      },
+      {
+        "timestamp_ms": 1782168000000,
+        "volume": 61.62098,
+        "volume_sma": 32.562963,
+        "spike_ratio": 1.8924,
+        "close": 63846.1
+      },
+      {
+        "timestamp_ms": 1782169200000,
+        "volume": 59.603298,
+        "volume_sma": 37.45651276,
+        "spike_ratio": 1.5913,
+        "close": 63990.1
+      },
+      {
+        "timestamp_ms": 1782176400000,
+        "volume": 60.726309,
+        "volume_sma": 32.1586529,
+        "spike_ratio": 1.8883,
+        "close": 64204.0
+      },
+      {
+        "timestamp_ms": 1782179400000,
+        "volume": 76.368394,
+        "volume_sma": 38.50131062,
+        "spike_ratio": 1.9835,
+        "close": 64104.2
+      },
+      {
+        "timestamp_ms": 1782189000000,
+        "volume": 54.166918,
+        "volume_sma": 21.76542129,
+        "spike_ratio": 2.4887,
+        "close": 63886.2
+      },
+      {
+        "timestamp_ms": 1782189300000,
+        "volume": 52.78935,
+        "volume_sma": 23.68003348,
+        "spike_ratio": 2.2293,
+        "close": 63857.3
+      },
+      {
+        "timestamp_ms": 1782190200000,
+        "volume": 59.552149,
+        "volume_sma": 24.59648995,
+        "spike_ratio": 2.4212,
+        "close": 63699.8
+      },
+      {
+        "timestamp_ms": 1782190500000,
+        "volume": 68.55943,
+        "volume_sma": 26.50618114,
+        "spike_ratio": 2.5865,
+        "close": 63623.3
+      },
+      {
+        "timestamp_ms": 1782190800000,
+        "volume": 61.646501,
+        "volume_sma": 28.5283081,
+        "spike_ratio": 2.1609,
+        "close": 63701.9
+      },
+      {
+        "timestamp_ms": 1782191700000,
+        "volume": 58.630476,
+        "volume_sma": 32.854391,
+        "spike_ratio": 1.7846,
+        "close": 63563.5
+      },
+      {
+        "timestamp_ms": 1782192000000,
+        "volume": 90.501083,
+        "volume_sma": 35.91294633,
+        "spike_ratio": 2.52,
+        "close": 63462.7
+      },
+      {
+        "timestamp_ms": 1782192300000,
+        "volume": 63.750998,
+        "volume_sma": 37.99339562,
+        "spike_ratio": 1.6779,
+        "close": 63475.2
+      },
+      {
+        "timestamp_ms": 1782192600000,
+        "volume": 64.926266,
+        "volume_sma": 40.2166421,
+        "spike_ratio": 1.6144,
+        "close": 63448.1
+      },
+      {
+        "timestamp_ms": 1782194700000,
+        "volume": 138.496487,
+        "volume_sma": 56.14720281,
+        "spike_ratio": 2.4667,
+        "close": 63169.3
+      },
+      {
+        "timestamp_ms": 1782195300000,
+        "volume": 139.011326,
+        "volume_sma": 61.83206129,
+        "spike_ratio": 2.2482,
+        "close": 63026.6
+      },
+      {
+        "timestamp_ms": 1782195600000,
+        "volume": 180.796163,
+        "volume_sma": 67.92762381,
+        "spike_ratio": 2.6616,
+        "close": 62662.2
+      },
+      {
+        "timestamp_ms": 1782199800000,
+        "volume": 437.387586,
+        "volume_sma": 85.78292405,
+        "spike_ratio": 5.0988,
+        "close": 62922.0
+      },
+      {
+        "timestamp_ms": 1782200100000,
+        "volume": 566.627894,
+        "volume_sma": 110.83589005,
+        "spike_ratio": 5.1123,
+        "close": 63004.6
+      },
+      {
+        "timestamp_ms": 1782202500000,
+        "volume": 198.20193,
+        "volume_sma": 117.77365957,
+        "spike_ratio": 1.6829,
+        "close": 62404.2
+      },
+      {
+        "timestamp_ms": 1782203100000,
+        "volume": 326.156216,
+        "volume_sma": 136.55925981,
+        "spike_ratio": 2.3884,
+        "close": 62037.0
+      },
+      {
+        "timestamp_ms": 1782212400000,
+        "volume": 82.210234,
+        "volume_sma": 36.76285138,
+        "spike_ratio": 2.2362,
+        "close": 62340.9
+      },
+      {
+        "timestamp_ms": 1782213600000,
+        "volume": 84.55457,
+        "volume_sma": 40.43953414,
+        "spike_ratio": 2.0909,
+        "close": 62558.7
+      },
+      {
+        "timestamp_ms": 1782219000000,
+        "volume": 104.578371,
+        "volume_sma": 43.34478924,
+        "spike_ratio": 2.4127,
+        "close": 62296.6
+      },
+      {
+        "timestamp_ms": 1782219600000,
+        "volume": 75.698787,
+        "volume_sma": 45.91309095,
+        "spike_ratio": 1.6487,
+        "close": 62197.9
+      },
+      {
+        "timestamp_ms": 1782221400000,
+        "volume": 189.324081,
+        "volume_sma": 54.11477695,
+        "spike_ratio": 3.4986,
+        "close": 62318.3
+      },
+      {
+        "timestamp_ms": 1782221700000,
+        "volume": 108.835534,
+        "volume_sma": 57.06417795,
+        "spike_ratio": 1.9072,
+        "close": 62331.4
+      }
+    ],
+    "latest_anomaly": {
+      "timestamp_ms": 1782221700000,
+      "spike_ratio": 1.9072
+    },
+    "exclude_incomplete": true
+  }
+}

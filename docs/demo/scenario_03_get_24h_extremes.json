@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "tool": "get_24h_extremes",
+  "symbol": "SOLUSDT",
+  "timestamp_utc": "2026-06-23T13:58:11Z",
+  "data": {
+    "period_hours": 24,
+    "high": {
+      "price": 75.01,
+      "timestamp_ms": 1782136800000
+    },
+    "low": {
+      "price": 68.16,
+      "timestamp_ms": 1782202800000
+    },
+    "last_price": 69.12,
+    "range": {
+      "absolute": 6.85,
+      "percent": 10.0499
+    },
+    "distance_from_high_pct": 7.8523,
+    "distance_from_low_pct": 1.4085,
+    "candles_in_window": 288
+  }
+}

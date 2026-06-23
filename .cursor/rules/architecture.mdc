@@ -1,0 +1,22 @@
+---
+description: Архитектура проекта — обязательный контекст перед изменениями кода
+alwaysApply: true
+---
+
+# Архитектура bybit_mcp
+
+Перед написанием или изменением кода **прочитай** `docs/architecture.md`.
+
+## Обязательные правила
+
+1. **Слои:** domain → application → infrastructure / presentation. Domain не импортирует infrastructure и presentation.
+2. **SOLID:** один модуль — одна ответственность; зависимости через ports (`KlineProvider`); composition root только в `presentation/mcp/server.py`.
+3. **Рынок:** только **spot** (`BYBIT_CATEGORY=spot`). Не добавлять linear/inverse без явного запроса.
+4. **Незакрытая свеча:** аналитика (тренд, ZigZag, SMA) использует `for_analysis()` — без последней свечи.
+5. **Docker:** изменения в зависимостях или entrypoint должны сохранять работоспособность `docker compose build` и `docker compose up`.
+6. **Кэш свечей:** не реализовывать в v1 (отложено).
+
+## При добавлении модуля или tool
+
+- Определи слой по `docs/architecture.md` §2–§3.
+- Обнови `docs/architecture.md`, если меняется структура каталогов или граф зависимостей.

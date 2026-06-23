@@ -172,3 +172,211 @@
 ```
 Один git-коммит: полная реализация bybit_mcp. Демо 5 сценариев через Docker (scripts/run_demo_scenarios.py) — JSON в docs/demo/, manifest.json, README обновлён. Все status=success, category=spot.
 ```
+
+---
+
+# Промпт 07
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc |
+| **Context** | docs/source_task.md |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+проверь текущий проект на соответствие требованиям @docs/source_task.md
+```
+
+## Результат
+
+```
+Аудит соответствия docs/source_task.md: техническая часть (MCP, 5 tools, JSON, логи, pyproject, .env.example, mcp.json) — выполнена. Пробелы: демо без вызовов из IDE-чата (скриншоты/trace), в README нет 1–2 абзацев про MCP, нет ссылок на код с диапазонами строк и примеров логов, нет пошаговой инструкции «как включить» (2–5 шагов).
+```
+
+---
+
+# Промпт 08
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc; MCP: project-0-otus_task_5-bybit-market (`get_klines`) |
+| **Context** | empty |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+«Покажи 5-минутные свечи BTCUSDT spot с Bybit»
+```
+
+## Результат
+
+```
+Вызван MCP tool get_klines(symbol=BTCUSDT): 500 свечей 5m spot, диапазон 2026-06-21 20:30 — 2026-06-23 14:05 UTC. Показаны сводка (high/low, изменение −2.58%) и последние 12 свечей OHLCV.
+```
+
+---
+
+# Промпт 09
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc; MCP: project-0-otus_task_5-bybit-market (`get_trend`) |
+| **Context** | empty |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+Какой тренд у ETHUSDT?
+```
+
+## Результат
+
+```
+Вызван MCP tool get_trend(symbol=ETHUSDT): тренд «Боковой» (sideways), confidence high. ZigZag по 499 закрытым 5m свечам; lower_highs=true, higher_lows/higher_highs/lower_lows=false.
+```
+
+---
+
+# Промпт 10
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc; MCP: project-0-otus_task_5-bybit-market (`get_24h_extremes`) |
+| **Context** | empty |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+Хай и лой SOLUSDT за сутки
+```
+
+## Результат
+
+```
+Вызван MCP tool get_24h_extremes(symbol=SOLUSDT): high 74.69, low 68.16 за 24ч (288 свечей 5m spot). Диапазон 6.53 USDT (+9.58%), last 69.30.
+```
+
+---
+
+# Промпт 11
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc; MCP: project-0-otus_task_5-bybit-market (`detect_volume_anomalies`) |
+| **Context** | empty |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+Были ли аномалии объёма на BTC?
+```
+
+## Результат
+
+```
+Вызван MCP tool detect_volume_anomalies(symbol=BTCUSDT): has_anomalies=true, 34 всплеска за 24ч (SMA(21)×1.5). Крупнейшие: spike 5.11× (~566 BTC), 5.10× (~437 BTC), 4.73× (~122 BTC).
+```
+
+---
+
+# Промпт 12
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc; MCP: project-0-otus_task_5-bybit-market (`get_market_overview`) |
+| **Context** | empty |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+Полный обзор рынка BTCUSDT
+```
+
+## Результат
+
+```
+Вызван MCP tool get_market_overview(symbol=BTCUSDT): цена 62 570.8, −4.22% за 24ч, тренд Боковой (high). 24h high 65 400.9 / low 61 933.5, 34 аномалии объёма. Сводка + tail 20 свечей.
+```
+
+---
+
+# Промпт 13
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc |
+| **Context** | docs/source_task.md, docs/prompts.md (промпты 08–12) |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+поправь все замечания. ручное тестирование выполнено,- отчет можно взять из последних 5и запросов @docs/prompts.md
+```
+
+## Результат
+
+```
+Закрыты пробелы source_task.md: README — принципы MCP, безопасность, 5 шагов Cursor, ссылки на код с диапазонами строк, примеры логов, демо IDE (промпты 08–12). docs/demo/ide_verification.md, ide_logs_example.txt, обновлён docs/demo/README.md.
+```
+
+---
+
+# Промпт 14
+
+## Параметры
+
+| Параметр | Значение |
+| ----- | ----- |
+| **Agent** | Cursor IDE |
+| **Plugins, rules, skills, MCPs** | rules: log-agent-prompts.mdc, architecture.mdc |
+| **Context** | docs/source_task.md |
+| **Mode** | agent |
+| **Model** | auto |
+
+## Текст промпта
+
+```
+проверь еще раз на соответствие требованиям @docs/source_task.md
+```
+
+## Результат
+
+```
+Повторный аудит: все пункты source_task.md выполнены (✅). Критерии оценки и подтверждения ссылками на код закрыты в README и docs/demo/. Опционально: закоммитить незакоммиченные правки документации; ide_logs_example.txt — реконструкция формата, не raw stderr.
+```

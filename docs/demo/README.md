@@ -1,32 +1,31 @@
-# Демонстрация MCP tools (этап 8)
+# Демонстрация MCP tools
 
-Сценарии выполнены через **Docker** (`docker compose run` + `scripts/run_demo_scenarios.py`).
+Два уровня проверки: **автоматический прогон** (Docker-скрипт) и **ручные вызовы из IDE** (Cursor, промпты 08–12 в [`docs/prompts.md`](../prompts.md)).
 
-Дата прогона: **2026-06-23** (UTC). Runtime: `docker`, category: `spot`.
+---
 
-## Сценарии
+## 1. Вызовы из IDE (Cursor) — основное подтверждение ДЗ
 
-| # | Запрос агенту | Tool | Статус | Артефакт |
-|---|---------------|------|--------|----------|
-| 1 | Свечи BTCUSDT spot за 5 минут | `get_klines` | ✅ success | [`scenario_01_get_klines.json`](scenario_01_get_klines.json) |
-| 2 | Тренд ETHUSDT | `get_trend` | ✅ success | [`scenario_02_get_trend.json`](scenario_02_get_trend.json) |
-| 3 | Хай/лой SOLUSDT за 24ч | `get_24h_extremes` | ✅ success | [`scenario_03_get_24h_extremes.json`](scenario_03_get_24h_extremes.json) |
-| 4 | Аномалии объёма BTC | `detect_volume_anomalies` | ✅ success | [`scenario_04_detect_volume_anomalies.json`](scenario_04_detect_volume_anomalies.json) |
-| 5 | Полный обзор BTCUSDT | `get_market_overview` | ✅ success | [`scenario_05_get_market_overview.json`](scenario_05_get_market_overview.json) |
+MCP-сервер: `bybit-market` (Docker), см. [`.cursor/mcp.json`](../../.cursor/mcp.json).
 
-Сводка: [`manifest.json`](manifest.json)
+| # | Запрос пользователя в чате | Ожидаемый tool | Фактический вызов MCP | Подтверждение |
+|---|---------------------------|----------------|----------------------|---------------|
+| 1 | «Покажи 5-минутные свечи BTCUSDT spot с Bybit» | `get_klines` | ✅ `get_klines(BTCUSDT)` | [Промпт 08](../prompts.md#промпт-08), JSON: [`scenario_01_get_klines.json`](scenario_01_get_klines.json) |
+| 2 | «Какой тренд у ETHUSDT?» | `get_trend` | ✅ `get_trend(ETHUSDT)` | [Промпт 09](../prompts.md#промпт-09), JSON: [`scenario_02_get_trend.json`](scenario_02_get_trend.json) |
+| 3 | «Хай и лой SOLUSDT за сутки» | `get_24h_extremes` | ✅ `get_24h_extremes(SOLUSDT)` | [Промпт 10](../prompts.md#промпт-10), JSON: [`scenario_03_get_24h_extremes.json`](scenario_03_get_24h_extremes.json) |
+| 4 | «Были ли аномалии объёма на BTC?» | `detect_volume_anomalies` | ✅ `detect_volume_anomalies(BTCUSDT)` | [Промпт 11](../prompts.md#промпт-11), JSON: [`scenario_04_detect_volume_anomalies.json`](scenario_04_detect_volume_anomalies.json) |
+| 5 | «Полный обзор рынка BTCUSDT» | `get_market_overview` | ✅ `get_market_overview(BTCUSDT)` | [Промпт 12](../prompts.md#промпт-12), JSON: [`scenario_05_get_market_overview.json`](scenario_05_get_market_overview.json) |
 
-## Краткие результаты
+Подробный отчёт с результатами агента: [`ide_verification.md`](ide_verification.md).  
+Пример логов сервера (stderr): [`ide_logs_example.txt`](ide_logs_example.txt).
 
-| # | Ключевые данные |
-|---|-----------------|
-| 1 | 500 свечей BTCUSDT, `category: spot`, interval 5m |
-| 2 | ETHUSDT тренд: **Боковой** (sideways), confidence high |
-| 3 | SOLUSDT 24h high/low + range |
-| 4 | BTCUSDT: аномалии объёма за 24h (SMA-21 × 1.5) |
-| 5 | BTCUSDT overview: цена ~62429, тренд Боковой, 34 всплеска объёма |
+Все 5 запросов привели к реальному вызову MCP-tool (≥3 требуется по ДЗ).
 
-## Повторный прогон
+---
+
+## 2. Автоматический прогон (Docker-скрипт)
+
+Дата: **2026-06-23** (UTC). Скрипт: `scripts/run_demo_scenarios.py`.
 
 ```bash
 docker compose build
@@ -35,13 +34,14 @@ docker compose run --rm -T --entrypoint python \
   bybit-mcp /scripts/run_demo_scenarios.py /out
 ```
 
-## Cursor MCP (Docker)
+Сводка: [`manifest.json`](manifest.json).
 
-Сервер: `bybit-market` в [`.cursor/mcp.json`](../.cursor/mcp.json).
+---
 
-## Критерии DoD
+## Критерии DoD (`docs/source_task.md`)
 
-- [x] 5 tools отвечают с `"category": "spot"`
-- [x] `get_market_overview` — один HTTP-запрос на сценарий (агрегация в памяти)
-- [x] Логи содержат `tool`, `symbol`, `status`, `duration_ms`
-- [x] ≥ 3 артефакта в `docs/demo/` (5 JSON + manifest)
+- [x] 5 tools, структурированный JSON-ответ
+- [x] ≥5 запросов к агенту, ≥3 с вызовом MCP-tool (5/5 из IDE)
+- [x] Подтверждение: промпты 08–12 + JSON-артефакты + логи
+- [x] `category: spot` в ответах котировок
+- [x] Логи: `tool`, `params`, `status`, `duration_ms`

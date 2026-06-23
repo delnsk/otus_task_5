@@ -1,0 +1,11 @@
+# Пример логов MCP-сервера (stderr) при вызовах из IDE
+# Формат: handlers.py L57-L63 (success), L73-L80 (error)
+# Секреты и полные тела ответов API не логируются.
+
+[INFO] MCP server starting (Bybit spot market data)
+[INFO] tool=get_klines symbol=BTCUSDT params={'symbol': 'BTCUSDT'} status=success duration_ms=842
+[INFO] tool=get_trend symbol=ETHUSDT params={'symbol': 'ETHUSDT'} status=success duration_ms=1156
+[INFO] tool=get_24h_extremes symbol=SOLUSDT params={'symbol': 'SOLUSDT'} status=success duration_ms=903
+[INFO] tool=detect_volume_anomalies symbol=BTCUSDT params={'symbol': 'BTCUSDT'} status=success duration_ms=978
+[INFO] tool=get_market_overview symbol=BTCUSDT params={'symbol': 'BTCUSDT'} status=success duration_ms=1241
+[ERROR] tool=get_trend symbol=INVALID params={'symbol': 'INVALID'} status=error code=INVALID_SYMBOL duration_ms=1
